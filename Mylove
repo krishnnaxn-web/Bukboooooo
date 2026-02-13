@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shrabanti 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff6a88, #ff99ac);
+    overflow: hidden;
+    color: white;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+@keyframes float {
+    0% { transform: translateY(100vh); opacity:1; }
+    100% { transform: translateY(-10vh); opacity:0; }
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+@keyframes explode {
+    from { transform: scale(1); opacity:1; }
+    to { transform: scale(15); opacity:0; }
+}
+
+.container {
+    margin-top: 40px;
+}
+
+img {
+    width: 260px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-top: 20px;
+    transition: 1s;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.glow {
+    width: 100vw !important;
+    height: 100vh !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 60px white;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4b7d;
+}
+
+#noBtn {
+    background: #ff4b7d;
+    color: white;
+    position: absolute;
+}
+
+.hidden {
+    display: none;
+}
+
+.love-note {
+    padding: 20px;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="container" id="main">
+    <h1>From Krishna ❤️<br><br>
+    Shrabanti 💖<br>
+    Will you be my Valentine?</h1>
+
+    <img id="photo" src="shrabanti.png">
+
+    <div>
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 😜</button>
+    </div>
+</div>
+
+<div class="hidden" id="lovePage">
+    <h1>She Said YES! 💍💖</h1>
+
+    <div class="love-note">
+        Shrabanti, I will always love you no matter what happens.  
+        I know the journey ahead will be a little difficult but I want to cross it with you because I can't live without you.  
+
+        Just wherever we are, we should be together.  
+        I want to be with you and forgive my past which was wrong.  
+        I don't care what the world says about us.  
+
+        I just want to be with you and I want to establish my family with you.  
+        Just you and me.  
+
+        I love you Shrabanti.  
+        I love you very much Jana forever and ever. 💖
+    </div>
+</div>
+
+<script>
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+
+// Moving No button
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+});
+
+// Fireworks
+function createFirework() {
+    const firework = document.createElement("div");
+    firework.className = "firework";
+    firework.style.background = "white";
+    firework.style.left = Math.random() * 100 + "vw";
+    firework.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(firework);
+    setTimeout(() => firework.remove(), 1000);
+}
+
+// YES button action
+document.getElementById("yesBtn").onclick = function() {
+
+    document.getElementById("main").classList.add("hidden");
+    document.getElementById("lovePage").classList.remove("hidden");
+
+    // Glow full screen photo
+    document.getElementById("photo").classList.add("glow");
+
+    // Fireworks burst
+    for(let i=0; i<30; i++) {
+        setTimeout(createFirework, i * 100);
+    }
+
+    // Ring popup
+    alert("💍 Shrabanti, Will You Stay With Me Forever? 💖");
+};
+
+</script>
+
+</body>
+</html>
